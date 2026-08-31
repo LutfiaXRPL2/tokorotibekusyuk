@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotibekusyuk - Belanja Roti Beku Favoritmu!</title>
+    <style>
+        /* --- Pengaturan Dasar --- */
+        :root {
+            --primary: #ee4d2d; /* Warna Oranye khas Shopee */
+            --background: #f5f5f5;
+            --text-dark: #333;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background);
+        }
+        * { box-sizing: border-box; }
+
+        /* --- Header / Navigasi Atas --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo { 
+            font-size: 24px; 
+            font-weight: bold; 
+            text-decoration: none;
+            color: white;
+        }
+        .search-container {
+            flex-grow: 1;
+            margin: 0 40px;
+            display: flex;
+            background: white;
+            border-radius: 2px;
+            padding: 3px;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+        .search-container button {
+            padding: 0 25px;
+            background-color: var(--primary);
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+        .cart-icon {
+            font-size: 18px;
+            cursor: pointer;
+            position: relative;
+        }
+        .cart-badge {
+            background-color: white;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+            position: absolute;
+            top: -10px;
+            right: -15px;
+        }
+
+        /* --- Konten Utama --- */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Banner Promo */
+        .banner {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(to right, #ff7337, #ee4d2d);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .banner h2 { margin: 0; font-size: 36px; }
+        .banner p { font-size: 18px; }
+
+        /* Grid Produk */
+        .section-title {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: bold;
+            border-bottom: 3px solid var(--primary);
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 3px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--primary);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info { padding: 10px; }
+        .product-title {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            height: 34px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-price {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #757575;
+        }
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 8px;
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .add-to-cart-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+            color: #757575;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Rotibekusyuk</a>
+        <div class="search-container">
+            <input type="text" placeholder="Cari Roti Beku Coklat Lumer...">
+            <button>Cari</button>
+        </div>
+        <div class="cart-icon">
+            🛒 Keranjang
+            <span class="cart-badge" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="banner">
+            <h2>Promo Spesial Rotibekusyuk!</h2>
+            <p>Diskon s/d 50% untuk pengguna baru & Gratis Ongkir</p>
+        </div>
+
+        <div class="section-title">Rekomendasi Roti Beku</div>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400&h=400&fit=crop" alt="Roti Beku Coklat" class="product-image">
+                <div class="product-info">
+                    <p class="product-title">Roti Beku Coklat Lumer Isi 10 Pcs - Siap Panggang</p>
+                    <div class="product-price">Rp 25.000</div>
+                    <div class="product-meta">
+                        <span>⭐⭐⭐⭐⭐</span>
+                        <span>10RB+ Terjual</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="tambahKeKeranjang()">+ Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=400&h=400&fit=crop" alt="Roti Beku Keju" class="product-image">
+                <div class="product-info">
+                    <p class="product-title">Roti Beku Keju Mozzarella Tarik Isi 8 Pcs Premium</p>
+                    <div class="product-price">Rp 30.000</div>
+                    <div class="product-meta">
+                        <span>⭐⭐⭐⭐.8</span>
+                        <span>5,2RB Terjual</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="tambahKeKeranjang()">+ Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1549931311-81d3f9e99c15?w=400&h=400&fit=crop" alt="Roti Beku Daging" class="product-image">
+                <div class="product-info">
+                    <p class="product-title">Roti Maryam Beku Rasa Daging Sapi Cincang Gurih</p>
+                    <div class="product-price">Rp 35.000</div>
+                    <div class="product-meta">
+                        <span>⭐⭐⭐⭐.9</span>
+                        <span>8RB+ Terjual</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="tambahKeKeranjang()">+ Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1589367920969-ab8e050eb0e9?w=400&h=400&fit=crop" alt="Roti Beku Original" class="product-image">
+                <div class="product-info">
+                    <p class="product-title">Roti Beku Mentega Original Lembut Cocok Untuk Sarapan</p>
+                    <div class="product-price">Rp 20.000</div>
+                    <div class="product-meta">
+                        <span>⭐⭐⭐⭐⭐</span>
+                        <span>15RB+ Terjual</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="tambahKeKeranjang()">+ Keranjang</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop" alt="Roti Sobek Beku" class="product-image">
+                <div class="product-info">
+                    <p class="product-title">Roti Sobek Beku Manis Isi Susu Kental Manis</p>
+                    <div class="product-price">Rp 28.000</div>
+                    <div class="product-meta">
+                        <span>⭐⭐⭐⭐.7</span>
+                        <span>3RB Terjual</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="tambahKeKeranjang()">+ Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Toko Rotibekusyuk. Desain simulasi HTML5.
+    </footer>
+
+    <script>
+        let jumlahKeranjang = 0;
+        
+        function tambahKeKeranjang() {
+            jumlahKeranjang++;
+            document.getElementById('cart-count').innerText = jumlahKeranjang;
+            
+            // Sedikit animasi saat menambah barang
+            const badge = document.getElementById('cart-count');
+            badge.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                badge.style.transform = "scale(1)";
+            }, 200);
+        }
+    </script>
+</body>
+  </html>
